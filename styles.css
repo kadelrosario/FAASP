@@ -4,7 +4,7 @@ body { margin: 0; background: var(--white); color: var(--blue); font: 500 18px/1
 img { display: block; }
 h1 { font: 400 60px/1.12 Anton, Impact, sans-serif; margin: 0; text-wrap: balance; }
 p, ul { margin: 0; padding: 0; list-style: none; }
-.glass { position: absolute; z-index: 2; top: 16px; left: 50%; translate: -50%; width: max-content; max-width: calc(100% - 24px); padding-inline: clamp(9px, 2.6vw, 48px); height: 60px; border-radius: 30px;
+.glass { position: fixed; z-index: 10; top: 16px; left: 50%; translate: -50%; width: max-content; max-width: calc(100% - 24px); padding-inline: clamp(9px, 2.6vw, 48px); height: 60px; border-radius: 30px;
   display: flex; justify-content: center; align-items: center; gap: clamp(4px, 3vw, 58px);
   border: 1px solid rgb(255 255 255 / .6); box-shadow: 0 8px 26px rgb(20 43 74 / .16);
   -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6); }
@@ -50,3 +50,53 @@ h1 { width: 7.1em; font-size: clamp(38px, min(5.4vw, 9.4svh), 150px); margin: 2.
   .photo img:nth-child(5) { order: 5; flex-basis: calc(48% - 3px); object-position: 58% 80%; }
   .photo img:nth-child(2) { order: 6; flex-basis: calc(29% - 3px); object-position: 53% 60%; }
 }
+
+/* ---------- Sections below the hero: inside side gutters, except the About us background ---------- */
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+.wrap { width: min(1120px, 100% - clamp(48px, 16vw, 320px)); margin-inline: auto; }
+section.wrap { padding-top: clamp(72px, 8vw, 112px); }
+h2 { font: 400 clamp(34px, 3.4vw, 48px)/1.15 Anton, Impact, sans-serif; margin: 0 0 24px; }
+h3 { font: 700 19px/1.35 "DM Sans", system-ui, sans-serif; margin: 0; }
+#about h2 { text-transform: uppercase; }
+#announcements { padding-top: clamp(56px, 6vw, 80px); }
+.btn { display: inline-block; background: var(--blue); color: var(--white); font-weight: 700; font-size: 16px; text-decoration: none; padding: 12px 26px; border-radius: 26px; }
+.btn:hover { background: var(--red); }
+
+/* Latest news */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3.4vw, 44px); }
+.cards img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 16px; }
+.cards article:nth-child(3) img { object-position: 50% 16%; }
+.cards time { display: inline-block; margin: 14px 0 8px; padding: 3px 12px; border-radius: 6px; font: 600 15px/1.4 "Barlow Condensed", sans-serif; letter-spacing: .04em; text-transform: uppercase; background: var(--blue); color: var(--white); }
+.cards article:nth-child(2) time { background: var(--red); }
+.cards article:nth-child(3) time { background: var(--yellow); color: var(--blue); }
+
+/* Announcement board: a paper note held by a red pin */
+.board { padding: clamp(18px, 2.8vw, 36px); background: #F8F6EF; border: 1px solid rgb(20 43 74 / .14); border-radius: 32px; }
+.note { position: relative; background: var(--white); border-radius: 10px; padding: 38px 24px 24px; box-shadow: 0 6px 18px rgb(20 43 74 / .12); font-size: 16px; line-height: 1.5; }
+.note::before { content: ""; position: absolute; top: -8px; left: 50%; translate: -50%; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / .75) 0 12%, transparent 34%), var(--red); box-shadow: 0 5px 6px rgb(20 43 74 / .3); }
+.note p { margin-top: 10px; }
+.main { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(26px, 5vw, 72px); align-items: center; padding: clamp(38px, 4vw, 52px) clamp(24px, 4vw, 52px) clamp(24px, 4vw, 52px); font-size: 17px; }
+.main img { width: 100%; border-radius: 6px; }
+.main h3 { font: 400 clamp(26px, 3.2vw, 44px)/1.2 Anton, Impact, sans-serif; margin-top: 14px; }
+.note .date { width: 72px; margin: 0; border: 1px solid rgb(20 43 74 / .16); border-radius: 10px; overflow: hidden; text-align: center; font: 400 34px/1.35 Anton, Impact, sans-serif; }
+.date span { display: block; background: var(--red); color: var(--white); font: 600 16px/1.6 "Barlow Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+
+/* About us: fiesta bunting above, Philippines-meets-Plains scene below */
+.about { display: flex; flex-direction: column; min-height: 100svh; margin-top: clamp(48px, 5vw, 72px); overflow: hidden; background: linear-gradient(#FFFFFF 0, #FFFDF8 14%, #FEF7E6 34%, #FDF1D3 62%, #FDF1D3 calc(100% - max(100px, 9vw)), #FFFFFF); text-align: center; }
+.about svg { display: block; width: 100%; flex: none; }
+.bunting { height: max(64px, 8.4vw); }
+.land { height: max(204px, 26.4vw); -webkit-mask-image: var(--fade); mask-image: var(--fade); --fade: linear-gradient(#000 70%, rgb(0 0 0 / .86) 76%, rgb(0 0 0 / .5) 85%, rgb(0 0 0 / .16) 94%, transparent); }
+.copy { max-width: 680px; margin: auto; padding: 28px 24px 12px; }
+.copy h2 { margin-bottom: 14px; }
+.copy p { margin-bottom: 16px; line-height: 1.6; text-align: justify; text-align-last: left; hyphens: auto; -webkit-hyphens: auto; }
+.copy .btn { margin-top: 6px; }
+footer { padding-block: 24px 40px; text-align: center; font-size: 15px; }
+
+@media (max-width: 640px) {
+  .cards, .main { grid-template-columns: 1fr; }
+  .cards { gap: 32px; }
+  .board { border-radius: 24px; }
+  .copy p { font-size: 16px; }
+  .land { height: auto; aspect-ratio: 66/38; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
