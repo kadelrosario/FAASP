@@ -59,8 +59,6 @@ h2 { font: 400 clamp(34px, 3.4vw, 48px)/1.15 Anton, Impact, sans-serif; margin: 
 h3 { font: 700 19px/1.35 "DM Sans", system-ui, sans-serif; margin: 0; }
 #about h2 { text-transform: uppercase; }
 #announcements { padding-top: clamp(56px, 6vw, 80px); }
-.btn { display: inline-block; background: var(--blue); color: var(--white); font-weight: 700; font-size: 16px; text-decoration: none; padding: 12px 26px; border-radius: 26px; }
-.btn:hover { background: var(--red); }
 
 /* Latest news */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3.4vw, 44px); }
@@ -86,17 +84,18 @@ h3 { font: 700 19px/1.35 "DM Sans", system-ui, sans-serif; margin: 0; }
 .about svg { display: block; width: 100%; flex: none; }
 .bunting { height: max(64px, 8.4vw); }
 .land { height: max(204px, 26.4vw); -webkit-mask-image: var(--fade); mask-image: var(--fade); --fade: linear-gradient(#000 70%, rgb(0 0 0 / .86) 76%, rgb(0 0 0 / .5) 85%, rgb(0 0 0 / .16) 94%, transparent); }
-.copy { max-width: 680px; margin: auto; padding: 28px 24px 12px; }
+.copy { max-width: 780px; margin: auto; padding: 28px 24px 12px; }
 .copy h2 { margin-bottom: 14px; }
-.copy p { margin-bottom: 16px; line-height: 1.6; text-align: justify; text-align-last: left; hyphens: auto; -webkit-hyphens: auto; }
-.copy .btn { margin-top: 6px; }
-footer { padding-block: 24px 40px; text-align: center; font-size: 15px; }
+.copy p { margin-bottom: 16px; line-height: 1.6; text-align: justify; text-align-last: left; -webkit-hyphens: none; hyphens: none; }
+.copy h3 { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.4; margin-bottom: 22px; }
+.copy h3 span { display: block; text-wrap: balance; }
+footer { padding-block: clamp(56px, 6vw, 80px) 40px; text-align: center; font-size: 15px; }
 
 @media (max-width: 640px) {
   .cards, .main { grid-template-columns: 1fr; }
   .cards { gap: 32px; }
   .board { border-radius: 24px; }
-  .copy p { font-size: 16px; }
+  .copy p { font-size: 16px; -webkit-hyphens: manual; hyphens: manual; }
   .land { height: auto; aspect-ratio: 66/38; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
