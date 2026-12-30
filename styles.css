@@ -60,6 +60,10 @@ h3 { font: 700 19px/1.35 "DM Sans", system-ui, sans-serif; margin: 0; }
 #about h2 { text-transform: uppercase; }
 #announcements { padding-top: clamp(56px, 6vw, 80px); }
 
+/* Fiesta bunting hanging from the bottom of the hero */
+.bunting { height: 26px; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 270 40' preserveAspectRatio='none'><path d='M0 1Q135 37 270 1' fill='none' stroke='%23142B4A' stroke-width='1.2'/><path fill='%23142B4A' d='M4.2 2.1L25.8 7.2L15.0 23.7z'/><path fill='%23B83232' d='M34.2 9.0L55.8 12.8L45.0 29.9z'/><path fill='%23E5B94B' d='M64.2 14.0L85.8 16.6L75.0 34.3z'/><path fill='%23142B4A' d='M94.2 17.4L115.8 18.6L105.0 37.0z'/><path fill='%23B83232' d='M124.2 18.9L145.8 18.9L135.0 37.9z'/><path fill='%23E5B94B' d='M154.2 18.6L175.8 17.4L165.0 37.0z'/><path fill='%23142B4A' d='M184.2 16.6L205.8 14.0L195.0 34.3z'/><path fill='%23B83232' d='M214.2 12.8L235.8 9.0L225.0 29.9z'/><path fill='%23E5B94B' d='M244.2 7.2L265.8 2.1L255.0 23.7z'/></svg>") 0 0 / 176px 26px round no-repeat; }
+#news { padding-top: clamp(40px, 4.5vw, 72px); }
+
 /* Latest news */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3.4vw, 44px); }
 .cards img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 16px; }
@@ -79,23 +83,23 @@ h3 { font: 700 19px/1.35 "DM Sans", system-ui, sans-serif; margin: 0; }
 .note .date { width: 72px; margin: 0; border: 1px solid rgb(20 43 74 / .16); border-radius: 10px; overflow: hidden; text-align: center; font: 400 34px/1.35 Anton, Impact, sans-serif; }
 .date span { display: block; background: var(--red); color: var(--white); font: 600 16px/1.6 "Barlow Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
 
-/* About us: fiesta bunting above, Philippines-meets-Plains scene below */
-.about { display: flex; flex-direction: column; min-height: 100svh; margin-top: clamp(48px, 5vw, 72px); overflow: hidden; background: linear-gradient(#FFFFFF 0, #FFFDF8 14%, #FEF7E6 34%, #FDF1D3 62%, #FDF1D3 calc(100% - max(100px, 9vw)), #FFFFFF); text-align: center; }
+/* About us: fades in from white, with a Philippines-meets-Plains scene below */
+.about { display: flex; flex-direction: column; min-height: 100svh; margin-top: clamp(48px, 5vw, 72px); overflow: hidden; background: linear-gradient(#FFFFFF 0, #FFFDF8 14%, #FEF7E6 34%, #FDF1D3 62%); text-align: center; }
 .about svg { display: block; width: 100%; flex: none; }
-.bunting { height: max(64px, 8.4vw); }
-.land { height: max(204px, 26.4vw); -webkit-mask-image: var(--fade); mask-image: var(--fade); --fade: linear-gradient(#000 70%, rgb(0 0 0 / .86) 76%, rgb(0 0 0 / .5) 85%, rgb(0 0 0 / .16) 94%, transparent); }
-.copy { max-width: 780px; margin: auto; padding: 28px 24px 12px; }
+
+.land { height: max(156px, 20.2vw); }
+.copy { max-width: 780px; margin: auto; padding: 88px 24px 28px; }
 .copy h2 { margin-bottom: 14px; }
 .copy p { margin-bottom: 16px; line-height: 1.6; text-align: justify; text-align-last: left; -webkit-hyphens: none; hyphens: none; }
 .copy h3 { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.4; margin-bottom: 22px; }
 .copy h3 span { display: block; text-wrap: balance; }
-footer { padding-block: clamp(56px, 6vw, 80px) 40px; text-align: center; font-size: 15px; }
+footer { padding: 24px; background: var(--yellow); color: var(--blue); text-align: center; font-size: 15px; }
 
 @media (max-width: 640px) {
   .cards, .main { grid-template-columns: 1fr; }
   .cards { gap: 32px; }
   .board { border-radius: 24px; }
   .copy p { font-size: 16px; -webkit-hyphens: manual; hyphens: manual; }
-  .land { height: auto; aspect-ratio: 66/38; }
+  .land { height: auto; aspect-ratio: 66/29; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
